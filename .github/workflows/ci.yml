@@ -50,17 +50,17 @@ jobs:
 
       - name: Genereer build run identifier
         id: build-run-id
-        uses: ./.github/actions/genereer-build-run-identifier
+        uses: BRP-API/brp-shared/.github/actions/genereer-build-run-identifier@6584a7784dffdc26004e4c7ea65d15bf5f7279aa # v1
 
       - name: Zet versie met build run in App csproj
-        uses: ./.github/actions/zet-versie-met-build-run-in-csproj
+        uses: BRP-API/brp-shared-dotnet/.github/actions/zet-versie-met-build-run-in-csproj@eb3373a33756bc111a304ce6df3b35f36d3a4ab4 # v1
         id: app-version
         with:
           path-csproj-file: ${{ env.APP_CSPROJ_FILE_PATH }}
           build-run: ${{ steps.build-run-id.outputs.build-run }}
 
       - name: Zet versie met build run in mock csproj
-        uses: ./.github/actions/zet-versie-met-build-run-in-csproj
+        uses: BRP-API/brp-shared-dotnet/.github/actions/zet-versie-met-build-run-in-csproj@eb3373a33756bc111a304ce6df3b35f36d3a4ab4 # v1
         id: mock-version
         with:
           path-csproj-file: ${{ env.MOCK_CSPROJ_FILE_PATH }}
@@ -84,7 +84,7 @@ jobs:
               - '${{ env.VALIDATIE_PROJECT_PATH }}/**'
   
       - name: Valideer .NET solution
-        uses: ./.github/actions/valideer-dotnet-solution
+        uses: BRP-API/brp-shared-dotnet/.github/actions/valideer-dotnet-solution@eb3373a33756bc111a304ce6df3b35f36d3a4ab4 # v1
         with:
           path-solution-file: ${{ env.DOTNET_SOLUTION_FILE_PATH }} 
 
@@ -97,7 +97,7 @@ jobs:
         run: npm ci
 
       - name: Zet run permissions op script folder
-        uses: ./.github/actions/zet-run-bash-scripts-permission
+        uses: BRP-API/brp-shared/.github/actions/zet-run-bash-scripts-permission@6584a7784dffdc26004e4c7ea65d15bf5f7279aa # v1
         with:
           path-bash-file-or-folder: ./scripts/*
 
@@ -126,7 +126,7 @@ jobs:
           ./scripts/unit-tests-verify.sh
 
       - name: Valideer functionele specs
-        uses: ./.github/actions/valideer-functionele-specs
+        uses: BRP-API/brp-shared/.github/actions/valideer-functionele-specs@6584a7784dffdc26004e4c7ea65d15bf5f7279aa # v1
 
       - name: Stop containers
         if: always()
@@ -167,7 +167,7 @@ jobs:
 
       - name: Scan ${{ env.APP_CONTAINER_IMAGE }} container image for CVEs
         if: steps.build-and-push-app-container.outcome == 'success'
-        uses: ./.github/actions/scan-container-image-for-cves
+        uses: BRP-API/brp-shared/.github/actions/scan-container-image-for-cves@6584a7784dffdc26004e4c7ea65d15bf5f7279aa # v1
         with:
           image: ${{ env.APP_CONTAINER_IMAGE }}:${{ steps.app-version.outputs.version }}-${{ steps.build-run-id.outputs.build-run }}
           artifact-name: bewoning-informatie-service-${{ steps.app-version.outputs.version }}-cve-scan-report
@@ -189,7 +189,7 @@ jobs:
 
       - name: Scan ${{ env.MOCK_CONTAINER_IMAGE }} container image for CVEs
         if: steps.build-and-push-mock-container.outcome == 'success'
-        uses: ./.github/actions/scan-container-image-for-cves
+        uses: BRP-API/brp-shared/.github/actions/scan-container-image-for-cves@6584a7784dffdc26004e4c7ea65d15bf5f7279aa # v1
         with:
           image: ${{ env.MOCK_CONTAINER_IMAGE }}:${{ steps.mock-version.outputs.version }}-${{ steps.build-run-id.outputs.build-run }}
           artifact-name: bewoning-service-mock-${{ steps.mock-version.outputs.version }}-cve-scan-report
